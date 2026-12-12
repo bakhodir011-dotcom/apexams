@@ -19,6 +19,7 @@ export const CENTRE = {
   city: "Samarkand",
   addressLine: "Gagarin street 95A",
   fullAddress: "Gagarin street 95A, Samarkand city, Uzbekistan",
+  postalCode: "140100",
   mapsUrl: "https://maps.google.com/?q=Gagarin+street+95A+Samarkand",
   // Free Google Maps embed (no API key). Swap the q= value for exact lat,lng if needed.
   mapEmbedUrl:

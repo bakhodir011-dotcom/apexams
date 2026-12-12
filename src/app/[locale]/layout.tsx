@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
 import { GOATCOUNTER_CODE } from "@/lib/config";
+import { organizationJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -21,6 +22,10 @@ export default async function LocaleLayout({
   return (
     <html lang={langMap[locale as Locale]}>
       <body className="font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+        />
         {children}
         {GOATCOUNTER_CODE && (
           // GoatCounter privacy-friendly analytics (no cookies). Counts page views.

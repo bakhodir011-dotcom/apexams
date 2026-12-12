@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { localeAlternates } from "@/lib/seo";
 import { AP_SUBJECTS, CATEGORY_ORDER, subjectsByCategory, MAJORS, getMajorSubjects } from "@/lib/apSubjects";
 import { EXAM_DATES } from "@/lib/examDates";
 import { TELEGRAM_URL, CONTACT, CENTRE } from "@/lib/config";
@@ -14,6 +16,16 @@ import MajorSelector from "@/components/MajorSelector";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!locales.includes(locale as Locale)) return {};
+  return { alternates: localeAlternates(locale as Locale, "") };
 }
 
 const whyIcons = [

@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { AP_SUBJECTS, getSubject, subjectsByCategory, getExamComponents, getMajorsForSubject, getDeliveryMode } from "@/lib/apSubjects";
 import { EXAM_DATES } from "@/lib/examDates";
 import { TELEGRAM_URL, CENTRE } from "@/lib/config";
+import { localeAlternates, courseJsonLd } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -19,12 +20,14 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const subject = getSubject(slug);
   if (!subject) return { title: "AP Exams at Innovative Centre" };
+  const loc = locales.includes(locale as Locale) ? (locale as Locale) : "en";
   return {
     title: `${subject.name} — AP Exams at Innovative Centre`,
-    description: subject.description.en,
+    description: subject.description[loc],
+    alternates: localeAlternates(loc, `/subjects/${slug}`),
   };
 }
 
@@ -75,6 +78,10 @@ export default async function SubjectPage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd(subject, locale)) }}
+      />
       <Header locale={locale} t={t} />
 
       <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
