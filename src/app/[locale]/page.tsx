@@ -336,19 +336,15 @@ export default async function LandingPage({
                     </a>
                   </div>
                 </div>
-                <div className="relative min-h-[220px] bg-brand-900">
-                  <div className="absolute inset-0 opacity-90" aria-hidden="true"
-                    style={{ backgroundImage: "radial-gradient(circle at 30% 30%, rgba(143,111,219,0.55), transparent 60%), radial-gradient(circle at 75% 70%, rgba(86,45,178,0.6), transparent 55%)" }}
+                <div className="relative min-h-[280px] bg-brand-900 md:min-h-full">
+                  <iframe
+                    title={`Innovative Centre — ${CENTRE.fullAddress}`}
+                    src={CENTRE.mapEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                    className="absolute inset-0 h-full w-full border-0"
                   />
-                  <div className="relative flex h-full flex-col items-center justify-center p-8 text-center text-white">
-                    <svg className="h-14 w-14 text-white/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z" />
-                      <circle cx="12" cy="10" r="2.7" />
-                    </svg>
-                    <p className="mt-4 text-lg font-bold">Innovative Centre</p>
-                    <p className="text-sm text-brand-100">{CENTRE.addressLine}</p>
-                    <p className="text-sm text-brand-100">{CENTRE.city} · {CENTRE.code}</p>
-                  </div>
                 </div>
               </div>
             </Reveal>
