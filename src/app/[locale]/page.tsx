@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { localeAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { AP_SUBJECTS, CATEGORY_ORDER, subjectsByCategory, MAJORS, getMajorSubjects } from "@/lib/apSubjects";
 import { EXAM_DATES } from "@/lib/examDates";
 import { TELEGRAM_URL, CONTACT, CENTRE } from "@/lib/config";
+import { formatDay } from "@/lib/format";
+import DeadlineCards from "@/components/DeadlineCards";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Faq from "@/components/Faq";
@@ -25,7 +27,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) return {};
-  return { alternates: localeAlternates(locale as Locale, "") };
+  const { title, description } = getDictionary(locale as Locale).meta;
+  return pageMetadata(locale as Locale, "", title, description);
 }
 
 const whyIcons = [
@@ -258,27 +261,7 @@ export default async function LandingPage({
             {/* Registration deadlines */}
             <Reveal className="mt-10">
               <h3 className="text-center text-sm font-bold uppercase tracking-wide text-slate-500">{t.dates.deadlinesHeading}</h3>
-              <div className="mx-auto mt-4 grid max-w-2xl gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-brand-200 bg-brand-50 p-5">
-                  <div className="flex items-center gap-2 text-brand-700">
-                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z" />
-                    </svg>
-                    <span className="text-xs font-bold uppercase tracking-wide">{t.dates.standardLabel}</span>
-                  </div>
-                  <p className="mt-2 text-lg font-extrabold text-slate-900">{t.dates.standardDate}</p>
-                </div>
-                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-                  <div className="flex items-center gap-2 text-amber-700">
-                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <circle cx="12" cy="12" r="9" />
-                      <path strokeLinecap="round" d="M12 8v4l2.5 2.5" />
-                    </svg>
-                    <span className="text-xs font-bold uppercase tracking-wide">{t.dates.lateLabel}</span>
-                  </div>
-                  <p className="mt-2 text-lg font-extrabold text-slate-900">{t.dates.lateDate}</p>
-                </div>
-              </div>
+              <DeadlineCards t={t} />
             </Reveal>
 
             <Reveal className="mt-10 overflow-hidden rounded-2xl border border-slate-200">
@@ -295,7 +278,7 @@ export default async function LandingPage({
                     {EXAM_DATES.map((row) => (
                       <tr key={row.iso} className="align-top odd:bg-white even:bg-slate-50/60">
                         <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-900">
-                          {t.dates.weekdays[row.weekday]}, {row.date}
+                          {t.dates.weekdays[row.weekday]}, {formatDay(row.iso, locale)}
                         </td>
                         <td className="px-4 py-3 text-slate-600">
                           {row.morning.length ? row.morning.join(", ") : "—"}
@@ -323,7 +306,7 @@ export default async function LandingPage({
                     {t.venue.heading}
                   </span>
                   <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                    {CENTRE.city}
+                    {t.venue.city}
                   </h2>
                   <p className="mt-2 text-[15px] font-medium text-slate-700">{t.venue.address}</p>
                   <p className="mt-4 text-sm leading-relaxed text-slate-600">{t.venue.centreLine}</p>
@@ -350,7 +333,7 @@ export default async function LandingPage({
                 </div>
                 <div className="relative min-h-[280px] bg-brand-900 md:min-h-full">
                   <iframe
-                    title={`Innovative Centre — ${CENTRE.fullAddress}`}
+                    title={`Innovative Centre — ${t.venue.address}`}
                     src={CENTRE.mapEmbedUrl}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"

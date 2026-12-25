@@ -11,6 +11,7 @@ export type NavStrings = {
 };
 
 export type Dictionary = {
+  meta: { title: string; description: string; subjectSuffix: string };
   nav: NavStrings;
   hero: {
     badge: string;
@@ -34,7 +35,6 @@ export type Dictionary = {
     formatLabel: string;
     durationLabel: string;
     tba: string;
-    pilotBadge: string;
     registerBtn: string;
     detailsBtn: string;
   };
@@ -70,6 +70,8 @@ export type Dictionary = {
     standardDate: string;
     lateLabel: string;
     lateDate: string;
+    openStatus: string;
+    closedStatus: string;
   };
   faq: {
     heading: string;
@@ -83,6 +85,7 @@ export type Dictionary = {
   };
   venue: {
     heading: string;
+    city: string;
     address: string;
     centreLine: string;
     directions: string;
@@ -115,7 +118,6 @@ export type Dictionary = {
     componentQuestion: string;
     componentScore: string;
     componentNote: string;
-    componentsTba: string;
     componentLabels: Record<ExamComponentType, string>;
     whyTake: string;
     recommendedFor: string;
@@ -127,6 +129,11 @@ export type Dictionary = {
 };
 
 const en: Dictionary = {
+  meta: {
+    title: "AP Exams at Innovative Centre — Advanced Placement in Uzbekistan",
+    description: "Take College Board AP exams in Samarkand, Uzbekistan. Explore 27 AP subjects, exam formats and the May 2027 schedule, and register via Telegram.",
+    subjectSuffix: "AP Exams at Innovative Centre",
+  },
   nav: {
     subjects: "Subjects",
     about: "About AP",
@@ -187,12 +194,10 @@ const en: Dictionary = {
       "mcq-frq": "Multiple-choice & free-response",
       "mcq-create": "Multiple-choice & performance task",
       "mcq-frq-sight": "Multiple-choice, free-response & sight-singing",
-      pilot: "New pilot exam",
     },
     formatLabel: "Format",
     durationLabel: "Duration",
     tba: "To be announced",
-    pilotBadge: "New pilot",
     registerBtn: "Register",
     detailsBtn: "Details",
   },
@@ -252,6 +257,8 @@ const en: Dictionary = {
     standardDate: "November 13, 2026",
     lateLabel: "Late registration",
     lateDate: "March 12, 2027",
+    openStatus: "Open now",
+    closedStatus: "Closed",
   },
   faq: {
     heading: "Frequently asked questions",
@@ -272,6 +279,7 @@ const en: Dictionary = {
   },
   venue: {
     heading: "Test venue",
+    city: "Samarkand",
     address: "Gagarin street 95A, Samarkand city, Uzbekistan",
     centreLine: "Innovative Centre (788001) administers AP Exams exclusively in Samarkand and offers 27 AP subjects.",
     directions: "Open in Google Maps",
@@ -310,7 +318,6 @@ const en: Dictionary = {
     componentQuestion: "question",
     componentScore: "of Score",
     componentNote: "Structure follows the official College Board format and may be updated — see the College Board page for the latest details.",
-    componentsTba: "Exam structure for this new pilot will be announced by the College Board.",
     componentLabels: {
       mcq: "Multiple Choice",
       saq: "Short Answer",
@@ -319,6 +326,7 @@ const en: Dictionary = {
       leq: "Long Essay",
       create: "Create Performance Task",
       essays: "Free Response (essays)",
+      project: "Business Canvas Project question",
     },
     whyTake: "Why take this exam",
     recommendedFor: "Recommended for these majors",
@@ -330,6 +338,11 @@ const en: Dictionary = {
 };
 
 const ru: Dictionary = {
+  meta: {
+    title: "Экзамены AP в Innovative Centre — Advanced Placement в Узбекистане",
+    description: "Сдавайте экзамены AP от College Board в Самарканде. 27 предметов AP, форматы экзаменов и расписание на май 2027 года. Регистрация через Telegram.",
+    subjectSuffix: "Экзамены AP в Innovative Centre",
+  },
   nav: {
     subjects: "Предметы",
     about: "Об AP",
@@ -381,12 +394,10 @@ const ru: Dictionary = {
       "mcq-frq": "Тесты и развёрнутые ответы",
       "mcq-create": "Тесты и практическое задание",
       "mcq-frq-sight": "Тесты, развёрнутые ответы и сольфеджио",
-      pilot: "Новый пилотный экзамен",
     },
     formatLabel: "Формат",
     durationLabel: "Длительность",
     tba: "Будет объявлено",
-    pilotBadge: "Новый пилот",
     registerBtn: "Регистрация",
     detailsBtn: "Подробнее",
   },
@@ -446,6 +457,8 @@ const ru: Dictionary = {
     standardDate: "13 ноября 2026",
     lateLabel: "Поздняя регистрация",
     lateDate: "12 марта 2027",
+    openStatus: "Открыта",
+    closedStatus: "Закрыта",
   },
   faq: {
     heading: "Частые вопросы",
@@ -466,6 +479,7 @@ const ru: Dictionary = {
   },
   venue: {
     heading: "Место проведения",
+    city: "Самарканд",
     address: "улица Гагарина 95A, город Самарканд, Узбекистан",
     centreLine: "Innovative Centre (788001) проводит экзамены AP исключительно в Самарканде и предлагает 27 предметов AP.",
     directions: "Открыть в Google Maps",
@@ -504,7 +518,6 @@ const ru: Dictionary = {
     componentQuestion: "вопрос",
     componentScore: "от оценки",
     componentNote: "Структура соответствует официальному формату College Board и может обновляться — актуальные детали см. на странице College Board.",
-    componentsTba: "Структура этого нового пилотного экзамена будет объявлена College Board.",
     componentLabels: {
       mcq: "Тестовые вопросы",
       saq: "Краткий ответ",
@@ -513,6 +526,7 @@ const ru: Dictionary = {
       leq: "Эссе",
       create: "Практическое задание Create",
       essays: "Развёрнутый ответ (эссе)",
+      project: "Вопрос по проекту Business Canvas",
     },
     whyTake: "Зачем сдавать этот экзамен",
     recommendedFor: "Рекомендуется для этих специальностей",
@@ -524,6 +538,11 @@ const ru: Dictionary = {
 };
 
 const uz: Dictionary = {
+  meta: {
+    title: "Innovative Centre’da AP imtihonlari — O‘zbekistonda Advanced Placement",
+    description: "College Board AP imtihonlarini Samarqandda topshiring. 27 ta AP fani, imtihon formatlari va 2027-yil may jadvali. Telegram orqali ro‘yxatdan o‘ting.",
+    subjectSuffix: "Innovative Centre’da AP imtihonlari",
+  },
   nav: {
     subjects: "Fanlar",
     about: "AP haqida",
@@ -575,12 +594,10 @@ const uz: Dictionary = {
       "mcq-frq": "Test va yozma javoblar",
       "mcq-create": "Test va amaliy topshiriq",
       "mcq-frq-sight": "Test, yozma javoblar va sight-singing",
-      pilot: "Yangi sinov imtihoni",
     },
     formatLabel: "Format",
     durationLabel: "Davomiyligi",
     tba: "E’lon qilinadi",
-    pilotBadge: "Yangi sinov",
     registerBtn: "Ro‘yxatdan o‘tish",
     detailsBtn: "Batafsil",
   },
@@ -640,6 +657,8 @@ const uz: Dictionary = {
     standardDate: "2026-yil 13-noyabr",
     lateLabel: "Kechiktirilgan ro‘yxatdan o‘tish",
     lateDate: "2027-yil 12-mart",
+    openStatus: "Ochiq",
+    closedStatus: "Yopilgan",
   },
   faq: {
     heading: "Ko‘p beriladigan savollar",
@@ -660,6 +679,7 @@ const uz: Dictionary = {
   },
   venue: {
     heading: "Imtihon manzili",
+    city: "Samarqand",
     address: "Gagarin ko‘chasi 95A, Samarqand shahri, O‘zbekiston",
     centreLine: "Innovative Centre (788001) AP imtihonlarini faqat Samarqandda o‘tkazadi va 27 ta AP fanini taklif etadi.",
     directions: "Google Maps’da ochish",
@@ -698,7 +718,6 @@ const uz: Dictionary = {
     componentQuestion: "savol",
     componentScore: "balldan",
     componentNote: "Tuzilma College Board’ning rasmiy formatiga mos va yangilanishi mumkin — eng so‘nggi ma’lumot uchun College Board sahifasini ko‘ring.",
-    componentsTba: "Ushbu yangi sinov imtihoni tuzilishi College Board tomonidan e’lon qilinadi.",
     componentLabels: {
       mcq: "Test savollari",
       saq: "Qisqa javob",
@@ -707,6 +726,7 @@ const uz: Dictionary = {
       leq: "Insho",
       create: "Create amaliy topshirig‘i",
       essays: "Yozma javob (insholar)",
+      project: "Business Canvas loyihasi bo‘yicha savol",
     },
     whyTake: "Nega bu imtihonni topshirish kerak",
     recommendedFor: "Ushbu mutaxassisliklar uchun tavsiya etiladi",

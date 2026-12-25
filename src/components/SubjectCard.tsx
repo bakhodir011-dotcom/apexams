@@ -3,6 +3,7 @@ import type { ApSubject } from "@/lib/apSubjects";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { TELEGRAM_URL } from "@/lib/config";
+import { formatDuration } from "@/lib/format";
 
 export default function SubjectCard({
   subject,
@@ -24,11 +25,6 @@ export default function SubjectCard({
         <span className="inline-flex items-center rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">
           {t.subjects.categories[subject.category]}
         </span>
-        {subject.pilot && (
-          <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">
-            {t.subjects.pilotBadge}
-          </span>
-        )}
       </div>
 
       <h3 className="mt-4 text-lg font-bold text-slate-900">{subject.name}</h3>
@@ -44,7 +40,7 @@ export default function SubjectCard({
         <div className="flex items-center justify-between gap-3">
           <dt className="font-medium text-slate-400">{t.subjects.durationLabel}</dt>
           <dd className="text-right font-semibold text-slate-700">
-            {subject.duration === "TBA" ? t.subjects.tba : subject.duration}
+            {formatDuration(subject.duration, locale)}
           </dd>
         </div>
       </dl>

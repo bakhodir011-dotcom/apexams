@@ -14,21 +14,6 @@ export const metadata: Metadata = {
     "Uzbekistan",
     "AP test centre",
   ],
-  openGraph: {
-    title: "AP Exams at Innovative Centre — Advanced Placement in Uzbekistan",
-    description:
-      "Sit College Board AP exams in Uzbekistan. Explore 27 subjects, exam details and the May 2027 schedule.",
-    url: "https://ap.innovativecentre.org",
-    siteName: "AP Exams · Innovative Centre",
-    type: "website",
-  },
-  alternates: {
-    languages: {
-      "uz-UZ": "/uz",
-      "ru-RU": "/ru",
-      "en-GB": "/en",
-    },
-  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

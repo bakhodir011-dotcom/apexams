@@ -1,7 +1,6 @@
 // AP subject catalog offered at Innovative Centre (27 subjects).
 // Descriptions from apstudents.collegeboard.org/courses. Durations/formats are
-// the published College Board exam structures. Two entries (Cybersecurity,
-// Business with Personal Finance) are new College Board pilots.
+// checked against each course's College Board "assessment" page (Dec 2026).
 
 import type { Locale } from "@/i18n/config";
 
@@ -15,7 +14,7 @@ export type ApCategory =
   | "arts"
   | "business";
 
-export type ApFormat = "mcq-frq" | "mcq-create" | "mcq-frq-sight" | "pilot";
+export type ApFormat = "mcq-frq" | "mcq-create" | "mcq-frq-sight";
 
 export type ApSubject = {
   slug: string;
@@ -23,9 +22,8 @@ export type ApSubject = {
   category: ApCategory;
   description: Localized;
   format: ApFormat;
-  duration: string; // language-neutral, e.g. "3h 15m" or "TBA"
+  duration: string; // language-neutral, e.g. "3h 15m" 
   collegeBoardUrl: string;
-  pilot?: boolean;
 };
 
 export const CATEGORY_ORDER: ApCategory[] = [
@@ -47,7 +45,7 @@ export const AP_SUBJECTS: ApSubject[] = [
     name: "AP Calculus AB",
     category: "math-cs",
     format: "mcq-frq",
-    duration: "3h 15m",
+    duration: "3h 10m",
     collegeBoardUrl: cb("calculus-ab"),
     description: {
       en: "Differential and integral calculus — limits, derivatives, integrals and the Fundamental Theorem — roughly a first semester of college calculus.",
@@ -60,7 +58,7 @@ export const AP_SUBJECTS: ApSubject[] = [
     name: "AP Calculus BC",
     category: "math-cs",
     format: "mcq-frq",
-    duration: "3h 15m",
+    duration: "3h 10m",
     collegeBoardUrl: cb("calculus-bc"),
     description: {
       en: "All of Calculus AB plus series, parametric, polar and vector functions — about two semesters of college calculus.",
@@ -73,7 +71,7 @@ export const AP_SUBJECTS: ApSubject[] = [
     name: "AP Precalculus",
     category: "math-cs",
     format: "mcq-frq",
-    duration: "3h",
+    duration: "2h 55m",
     collegeBoardUrl: cb("precalculus"),
     description: {
       en: "Modeling with polynomial, exponential, logarithmic and trigonometric functions to prepare for calculus and other college math.",
@@ -112,7 +110,7 @@ export const AP_SUBJECTS: ApSubject[] = [
     name: "AP Computer Science Principles",
     category: "math-cs",
     format: "mcq-create",
-    duration: "2h",
+    duration: "3h",
     collegeBoardUrl: cb("computer-science-principles"),
     description: {
       en: "The foundations of computing — algorithms, programming, data, the internet and the impact of technology on society.",
@@ -124,14 +122,13 @@ export const AP_SUBJECTS: ApSubject[] = [
     slug: "cybersecurity",
     name: "AP Cybersecurity",
     category: "math-cs",
-    format: "pilot",
-    duration: "TBA",
-    collegeBoardUrl: CB,
-    pilot: true,
+    format: "mcq-frq",
+    duration: "2h 10m",
+    collegeBoardUrl: cb("cybersecurity"),
     description: {
-      en: "A new College Board pilot course introducing the principles of cybersecurity — protecting systems, networks and data from digital threats.",
-      ru: "Новый пилотный курс College Board по основам кибербезопасности: защита систем, сетей и данных от цифровых угроз.",
-      uz: "College Board’ning yangi sinov kursi — kiberxavfsizlik asoslari: tizim, tarmoq va ma’lumotlarni raqamli tahdidlardan himoya qilish.",
+      en: "The principles of cybersecurity — protecting physical spaces, devices, applications, networks and data from digital threats.",
+      ru: "Основы кибербезопасности: защита помещений, устройств, приложений, сетей и данных от цифровых угроз.",
+      uz: "Kiberxavfsizlik asoslari: binolar, qurilmalar, ilovalar, tarmoqlar va ma’lumotlarni raqamli tahdidlardan himoya qilish.",
     },
   },
   // ---------- Sciences ----------
@@ -195,9 +192,9 @@ export const AP_SUBJECTS: ApSubject[] = [
     duration: "3h",
     collegeBoardUrl: cb("physics-2"),
     description: {
-      en: "Algebra-based physics continued: fluids, thermodynamics, electromagnetism, optics and modern (quantum and nuclear) physics.",
-      ru: "Продолжение физики на основе алгебры: жидкости, термодинамика, электромагнетизм, оптика и современная (квантовая и ядерная) физика.",
-      uz: "Algebra asosidagi fizika davomi: suyuqliklar, termodinamika, elektromagnetizm, optika va zamonaviy (kvant va yadro) fizika.",
+      en: "Algebra-based physics continued: thermodynamics, electricity, magnetism, waves, optics and modern (quantum and nuclear) physics.",
+      ru: "Продолжение физики на основе алгебры: термодинамика, электричество, магнетизм, волны, оптика и современная (квантовая и ядерная) физика.",
+      uz: "Algebra asosidagi fizika davomi: termodinamika, elektr, magnetizm, to‘lqinlar, optika va zamonaviy (kvant va yadro) fizika.",
     },
   },
   {
@@ -205,7 +202,7 @@ export const AP_SUBJECTS: ApSubject[] = [
     name: "AP Physics C: Mechanics",
     category: "sciences",
     format: "mcq-frq",
-    duration: "1h 30m",
+    duration: "3h",
     collegeBoardUrl: cb("physics-c-mechanics"),
     description: {
       en: "Calculus-based mechanics: kinematics, Newton's laws, work and energy, momentum, rotation, oscillations and gravitation.",
@@ -218,7 +215,7 @@ export const AP_SUBJECTS: ApSubject[] = [
     name: "AP Physics C: Electricity and Magnetism",
     category: "sciences",
     format: "mcq-frq",
-    duration: "1h 30m",
+    duration: "3h",
     collegeBoardUrl: cb("physics-c-electricity-and-magnetism"),
     description: {
       en: "Calculus-based electromagnetism: electrostatics, conductors and capacitors, circuits, magnetic fields and electromagnetism.",
@@ -285,7 +282,7 @@ export const AP_SUBJECTS: ApSubject[] = [
     name: "AP Psychology",
     category: "history-social",
     format: "mcq-frq",
-    duration: "2h",
+    duration: "2h 40m",
     collegeBoardUrl: cb("psychology"),
     description: {
       en: "The scientific study of behaviour and mental processes: biological bases, cognition, development, personality and disorders.",
@@ -337,7 +334,7 @@ export const AP_SUBJECTS: ApSubject[] = [
     name: "AP Comparative Government and Politics",
     category: "history-social",
     format: "mcq-frq",
-    duration: "3h",
+    duration: "2h 30m",
     collegeBoardUrl: cb("comparative-government-and-politics"),
     description: {
       en: "Comparing political systems across six countries — China, Iran, Mexico, Nigeria, Russia and the United Kingdom.",
@@ -390,14 +387,13 @@ export const AP_SUBJECTS: ApSubject[] = [
     slug: "business-personal-finance",
     name: "AP Business with Personal Finance",
     category: "business",
-    format: "pilot",
-    duration: "TBA",
-    collegeBoardUrl: CB,
-    pilot: true,
+    format: "mcq-frq",
+    duration: "2h 40m",
+    collegeBoardUrl: cb("business-personal-finance"),
     description: {
-      en: "A new College Board pilot course combining business fundamentals with practical personal-finance skills for everyday decisions.",
-      ru: "Новый пилотный курс College Board: основы бизнеса и практические навыки личных финансов для повседневных решений.",
-      uz: "College Board’ning yangi sinov kursi: biznes asoslari va kundalik qarorlar uchun amaliy shaxsiy moliya ko‘nikmalari.",
+      en: "Business fundamentals — marketing, finance, accounting and strategy — together with personal saving, budgeting and investing.",
+      ru: "Основы бизнеса — маркетинг, финансы, учёт и стратегия — а также личные сбережения, бюджет и инвестиции.",
+      uz: "Biznes asoslari — marketing, moliya, buxgalteriya va strategiya — hamda shaxsiy jamg‘arma, budjet va investitsiyalar.",
     },
   },
 ];
@@ -411,6 +407,7 @@ export type ExamComponentType =
   | "dbq" // Document-Based Question
   | "leq" // Long Essay
   | "create" // Create Performance Task
+  | "project" // Business Canvas Project question
   | "essays"; // Free-response essays (English)
 
 export type ExamComponent = {
@@ -422,30 +419,33 @@ export type ExamComponent = {
 // Standard College Board exam structures. Percentages of total score.
 export const EXAM_COMPONENTS: Record<string, ExamComponent[]> = {
   "calculus-ab": [
-    { type: "mcq", questions: 45, score: 50 },
+    { type: "mcq", questions: 42, score: 50 },
     { type: "frq", questions: 6, score: 50 },
   ],
   "calculus-bc": [
-    { type: "mcq", questions: 45, score: 50 },
+    { type: "mcq", questions: 42, score: 50 },
     { type: "frq", questions: 6, score: 50 },
   ],
   precalculus: [
-    { type: "mcq", questions: 40, score: 62.5 },
-    { type: "frq", questions: 4, score: 37.5 },
+    { type: "mcq", questions: 42, score: 63 },
+    { type: "frq", questions: 4, score: 37 },
   ],
   statistics: [
-    { type: "mcq", questions: 40, score: 50 },
-    { type: "frq", questions: 6, score: 50 },
+    { type: "mcq", questions: 42, score: 50 },
+    { type: "frq", questions: 4, score: 50 },
   ],
   "computer-science-a": [
-    { type: "mcq", questions: 40, score: 50 },
-    { type: "frq", questions: 4, score: 50 },
+    { type: "mcq", questions: 42, score: 55 },
+    { type: "frq", questions: 4, score: 45 },
   ],
   "computer-science-principles": [
     { type: "mcq", questions: 70, score: 70 },
     { type: "create", questions: null, score: 30 },
   ],
-  cybersecurity: [],
+  cybersecurity: [
+    { type: "mcq", questions: 60, score: 70 },
+    { type: "frq", questions: 1, score: 30 },
+  ],
   biology: [
     { type: "mcq", questions: 60, score: 50 },
     { type: "frq", questions: 6, score: 50 },
@@ -459,20 +459,20 @@ export const EXAM_COMPONENTS: Record<string, ExamComponent[]> = {
     { type: "frq", questions: 3, score: 40 },
   ],
   "physics-1": [
-    { type: "mcq", questions: 50, score: 50 },
-    { type: "frq", questions: 5, score: 50 },
+    { type: "mcq", questions: 42, score: 50 },
+    { type: "frq", questions: 4, score: 50 },
   ],
   "physics-2": [
-    { type: "mcq", questions: 50, score: 50 },
+    { type: "mcq", questions: 42, score: 50 },
     { type: "frq", questions: 4, score: 50 },
   ],
   "physics-c-mechanics": [
-    { type: "mcq", questions: 35, score: 50 },
-    { type: "frq", questions: 3, score: 50 },
+    { type: "mcq", questions: 42, score: 50 },
+    { type: "frq", questions: 4, score: 50 },
   ],
   "physics-c-electricity-and-magnetism": [
-    { type: "mcq", questions: 35, score: 50 },
-    { type: "frq", questions: 3, score: 50 },
+    { type: "mcq", questions: 42, score: 50 },
+    { type: "frq", questions: 4, score: 50 },
   ],
   "english-language-and-composition": [
     { type: "mcq", questions: 45, score: 45 },
@@ -526,7 +526,11 @@ export const EXAM_COMPONENTS: Record<string, ExamComponent[]> = {
     { type: "mcq", questions: 75, score: 45 },
     { type: "frq", questions: 9, score: 55 },
   ],
-  "business-personal-finance": [],
+  "business-personal-finance": [
+    { type: "mcq", questions: 60, score: 60 },
+    { type: "project", questions: 1, score: 15 },
+    { type: "frq", questions: 3, score: 25 },
+  ],
 };
 
 export function getExamComponents(slug: string): ExamComponent[] {
@@ -633,7 +637,7 @@ const HYBRID_SLUGS = new Set<string>([
   "physics-c-mechanics", "precalculus",
 ]);
 
-// Everything else offered is fully digital (incl. the two pilots).
+// Everything else offered is fully digital.
 export function getDeliveryMode(slug: string): DeliveryMode {
   return HYBRID_SLUGS.has(slug) ? "hybrid" : "fully-digital";
 }

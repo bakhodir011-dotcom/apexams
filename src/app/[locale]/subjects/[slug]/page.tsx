@@ -4,8 +4,9 @@ import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { AP_SUBJECTS, getSubject, subjectsByCategory, getExamComponents, getMajorsForSubject, getDeliveryMode } from "@/lib/apSubjects";
 import { EXAM_DATES } from "@/lib/examDates";
-import { TELEGRAM_URL, CENTRE } from "@/lib/config";
-import { localeAlternates, courseJsonLd } from "@/lib/seo";
+import { TELEGRAM_URL } from "@/lib/config";
+import { pageMetadata, courseJsonLd } from "@/lib/seo";
+import { formatDay, formatDuration } from "@/lib/format";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -24,18 +25,19 @@ export async function generateMetadata({
   const subject = getSubject(slug);
   if (!subject) return { title: "AP Exams at Innovative Centre" };
   const loc = locales.includes(locale as Locale) ? (locale as Locale) : "en";
-  return {
-    title: `${subject.name} — AP Exams at Innovative Centre`,
-    description: subject.description[loc],
-    alternates: localeAlternates(loc, `/subjects/${slug}`),
-  };
+  return pageMetadata(
+    loc,
+    `/subjects/${slug}`,
+    `${subject.name} — ${getDictionary(loc).meta.subjectSuffix}`,
+    subject.description[loc]
+  );
 }
 
 /** Find the 2027 exam day + slot for a subject by its display name. */
-function findExamDate(name: string): { date: string; weekday: ExamWeekday; slot: "morning" | "afternoon" } | null {
+function findExamDate(name: string): { iso: string; weekday: ExamWeekday; slot: "morning" | "afternoon" } | null {
   for (const row of EXAM_DATES) {
-    if (row.morning.includes(name)) return { date: row.date, weekday: row.weekday, slot: "morning" };
-    if (row.afternoon.includes(name)) return { date: row.date, weekday: row.weekday, slot: "afternoon" };
+    if (row.morning.includes(name)) return { iso: row.iso, weekday: row.weekday, slot: "morning" };
+    if (row.afternoon.includes(name)) return { iso: row.iso, weekday: row.weekday, slot: "afternoon" };
   }
   return null;
 }
@@ -66,14 +68,14 @@ export default async function SubjectPage({
     { label: sp.categoryLabel, value: t.subjects.categories[subject.category] },
     { label: sp.formatLabel, value: t.subjects.formatLabels[subject.format] },
     { label: sp.deliveryLabel, value: sp.deliveryLabels[delivery], hint: sp.deliveryDescs[delivery] },
-    { label: sp.durationLabel, value: subject.duration === "TBA" ? t.subjects.tba : subject.duration },
+    { label: sp.durationLabel, value: formatDuration(subject.duration, locale) },
     {
       label: sp.examDateLabel,
       value: exam
-        ? `${t.dates.weekdays[exam.weekday]}, ${exam.date} (${exam.slot === "morning" ? t.dates.colMorning : t.dates.colAfternoon})`
+        ? `${t.dates.weekdays[exam.weekday]}, ${formatDay(exam.iso, locale)} · ${exam.slot === "morning" ? t.dates.colMorning : t.dates.colAfternoon}`
         : t.subjects.tba,
     },
-    { label: t.venue.heading, value: `${CENTRE.addressLine}, ${CENTRE.city}` },
+    { label: t.venue.heading, value: t.venue.address },
   ];
 
   return (
@@ -97,11 +99,6 @@ export default async function SubjectPage({
           <span className="inline-flex items-center rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">
             {t.subjects.categories[subject.category]}
           </span>
-          {subject.pilot && (
-            <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">
-              {t.subjects.pilotBadge}
-            </span>
-          )}
         </div>
 
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{subject.name}</h1>
@@ -207,38 +204,30 @@ export default async function SubjectPage({
         {/* Exam components */}
         <div className="mt-14">
           <h2 className="text-lg font-bold text-slate-900">{sp.examComponents}</h2>
-          {components.length > 0 ? (
-            <>
-              <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200">
-                <ul className="divide-y divide-slate-100">
-                  {components.map((c, i) => (
-                    <li key={i} className="flex items-center justify-between gap-4 bg-white px-5 py-4">
-                      <div>
-                        <p className="text-[15px] font-bold text-slate-900">{sp.componentLabels[c.type]}</p>
-                        <p className="mt-1 text-sm text-slate-500">
-                          {c.questions != null && (
-                            <>
-                              {c.questions} {c.questions === 1 ? sp.componentQuestion : sp.componentQuestions}
-                              <span className="mx-2 text-slate-300">|</span>
-                            </>
-                          )}
-                          {scoreFmt(c.score)}% {sp.componentScore}
-                        </p>
-                      </div>
-                      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-700">
-                        {scoreFmt(c.score)}%
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="mt-3 text-xs text-slate-400">{sp.componentNote}</p>
-            </>
-          ) : (
-            <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-800">
-              {sp.componentsTba}
-            </p>
-          )}
+          <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200">
+            <ul className="divide-y divide-slate-100">
+              {components.map((c, i) => (
+                <li key={i} className="flex items-center justify-between gap-4 bg-white px-5 py-4">
+                  <div>
+                    <p className="text-[15px] font-bold text-slate-900">{sp.componentLabels[c.type]}</p>
+                    <p className="mt-1 text-sm text-slate-500">
+                      {c.questions != null && (
+                        <>
+                          {c.questions} {c.questions === 1 ? sp.componentQuestion : sp.componentQuestions}
+                          <span className="mx-2 text-slate-300">|</span>
+                        </>
+                      )}
+                      {scoreFmt(c.score)}% {sp.componentScore}
+                    </p>
+                  </div>
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-700">
+                    {scoreFmt(c.score)}%
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-3 text-xs text-slate-400">{sp.componentNote}</p>
         </div>
 
         {/* Related */}

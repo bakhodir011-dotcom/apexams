@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { locales, defaultLocale, type Locale } from "@/i18n/config";
 import { CONTACT, CENTRE, TELEGRAM_URL } from "@/lib/config";
 import type { ApSubject } from "@/lib/apSubjects";
@@ -19,6 +20,19 @@ export function localeAlternates(
   for (const l of locales) languages[l] = `${SITE_URL}/${l}${norm}`;
   languages["x-default"] = `${SITE_URL}/${defaultLocale}${norm}`;
   return { canonical: `${SITE_URL}/${locale}${norm}`, languages };
+}
+
+/** Title, description, hreflang and share preview for one page in one language. */
+export function pageMetadata(locale: Locale, path: string, title: string, description: string): Metadata {
+  const alternates = localeAlternates(locale, path);
+  const images = [{ url: `${SITE_URL}/og/${locale}.png`, width: 1200, height: 630, alt: title }];
+  return {
+    title,
+    description,
+    alternates,
+    openGraph: { title, description, url: alternates.canonical, siteName: "AP Exams · Innovative Centre", type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
 /** EducationalOrganization schema for the exam centre (site-wide). */

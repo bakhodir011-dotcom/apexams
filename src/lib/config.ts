@@ -25,3 +25,9 @@ export const CENTRE = {
   mapEmbedUrl:
     "https://maps.google.com/maps?q=Gagarin%20street%2095A%2C%20Samarkand%2C%20Uzbekistan&z=16&output=embed",
 } as const;
+
+// Last moment of each registration deadline, Tashkent time.
+export const REGISTRATION_DEADLINES = {
+  standard: "2026-11-13T23:59:59+05:00",
+  late: "2027-03-12T23:59:59+05:00",
+} as const;
