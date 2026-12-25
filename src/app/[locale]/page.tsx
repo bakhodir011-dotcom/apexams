@@ -12,7 +12,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Faq from "@/components/Faq";
 import Reveal from "@/components/Reveal";
-import CountUp from "@/components/CountUp";
+import HeroBoard from "@/components/HeroBoard";
 import SubjectCard from "@/components/SubjectCard";
 import MajorSelector from "@/components/MajorSelector";
 
@@ -71,57 +71,7 @@ export default async function LandingPage({
       <Header locale={locale} t={t} />
 
       <main>
-        {/* ===================== Hero ===================== */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
-          {/* drifting blobs */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div className="blob-drift absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-200/40 blur-3xl" />
-            <div className="blob-drift-slow absolute -right-16 top-24 h-72 w-72 rounded-full bg-brand-300/30 blur-3xl" />
-          </div>
-
-          <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-            <div className="mx-auto max-w-3xl text-center">
-              <span className="hero-rise inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/70 px-4 py-1.5 text-sm font-semibold text-brand-700 backdrop-blur" style={{ ["--rise-delay" as string]: "0ms" }}>
-                {t.hero.badge}
-              </span>
-              <h1 className="hero-rise mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl" style={{ ["--rise-delay" as string]: "80ms" }}>
-                {t.hero.title}
-              </h1>
-              <p className="hero-rise mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600" style={{ ["--rise-delay" as string]: "160ms" }}>
-                {t.hero.subtitle}
-              </p>
-              <div className="hero-rise mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ ["--rise-delay" as string]: "240ms" }}>
-                <a
-                  href={TELEGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/cta inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700"
-                >
-                  {t.hero.ctaRegister}
-                  <span className="cta-arrow">→</span>
-                </a>
-                <a
-                  href={`/${locale}#subjects`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 transition hover:border-slate-400"
-                >
-                  {t.hero.ctaExplore}
-                </a>
-              </div>
-            </div>
-
-            {/* stats */}
-            <div className="hero-rise mx-auto mt-16 grid max-w-3xl grid-cols-3 gap-4" style={{ ["--rise-delay" as string]: "320ms" }}>
-              {t.hero.stats.map((s, i) => (
-                <div key={i} className="rounded-2xl border border-slate-200 bg-white/70 p-5 text-center backdrop-blur">
-                  <div className="text-3xl font-extrabold text-brand-700 sm:text-4xl">
-                    <CountUp value={s.value} />
-                  </div>
-                  <div className="mt-1 text-xs font-medium text-slate-500 sm:text-sm">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <HeroBoard locale={locale} t={t} />
 
         {/* ===================== What is AP ===================== */}
         <section id="about" className="py-20 sm:py-24">

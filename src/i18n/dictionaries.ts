@@ -14,12 +14,22 @@ export type Dictionary = {
   meta: { title: string; description: string; subjectSuffix: string };
   nav: NavStrings;
   hero: {
-    badge: string;
     title: string;
     subtitle: string;
     ctaRegister: string;
     ctaExplore: string;
-    stats: { value: string; label: string }[];
+  };
+  heroBoard: {
+    standardIn: string;
+    lateIn: string;
+    closed: string;
+    deadline: string;
+    units: [string, string, string, string];
+    board: string;
+    all: string;
+    pause: string;
+    play: string;
+    page: string;
   };
   about: {
     heading: string;
@@ -143,17 +153,16 @@ const en: Dictionary = {
     register: "Register",
   },
   hero: {
-    badge: "AP Exams · Innovative Centre",
     title: "Take AP Exams at Innovative Centre",
-    subtitle:
-      "Sit College Board Advanced Placement (AP) exams in Uzbekistan. Explore the subjects we offer, exam details and the May 2027 schedule — then register in a couple of taps.",
+    subtitle: "Sit official College Board exams in Samarkand, 3–14 May 2027. Choose from 27 subjects and register on Telegram.",
     ctaRegister: "Register via Telegram",
     ctaExplore: "Explore subjects",
-    stats: [
-      { value: "27", label: "AP subjects offered" },
-      { value: "6", label: "subject areas" },
-      { value: "2027", label: "May exam session" },
-    ],
+  },
+  heroBoard: {
+    standardIn: "Standard registration closes in", lateIn: "Late registration closes in",
+    closed: "Registration for May 2027 is closed", deadline: "Deadline:",
+    units: ["days", "hours", "min", "sec"],
+    board: "Exam timetable 2027", all: "See all 27 subjects", pause: "Pause timetable", play: "Play timetable", page: "Timetable page",
   },
   about: {
     heading: "What are AP exams?",
@@ -352,17 +361,16 @@ const ru: Dictionary = {
     register: "Регистрация",
   },
   hero: {
-    badge: "AP экзамены · Innovative Centre",
     title: "Сдавайте экзамены AP в Innovative Centre",
-    subtitle:
-      "Сдавайте экзамены Advanced Placement (AP) от College Board в Узбекистане. Изучите доступные предметы, детали экзаменов и расписание на май 2027 года — и зарегистрируйтесь в пару нажатий.",
+    subtitle: "Официальные экзамены College Board в Самарканде, 3–14 мая 2027. 27 предметов, регистрация в Telegram.",
     ctaRegister: "Регистрация через Telegram",
     ctaExplore: "Выбрать предмет",
-    stats: [
-      { value: "27", label: "предметов AP" },
-      { value: "6", label: "направлений" },
-      { value: "2027", label: "майская сессия" },
-    ],
+  },
+  heroBoard: {
+    standardIn: "До конца стандартной регистрации", lateIn: "До конца поздней регистрации",
+    closed: "Регистрация на май 2027 закрыта", deadline: "Срок:",
+    units: ["дни", "часы", "мин", "сек"],
+    board: "Расписание экзаменов 2027", all: "Все 27 предметов", pause: "Остановить расписание", play: "Запустить расписание", page: "Страница расписания",
   },
   about: {
     heading: "Что такое экзамены AP?",
@@ -552,17 +560,16 @@ const uz: Dictionary = {
     register: "Ro‘yxatdan o‘tish",
   },
   hero: {
-    badge: "AP imtihonlari · Innovative Centre",
     title: "AP imtihonlarini Innovative Centre’da topshiring",
-    subtitle:
-      "College Board Advanced Placement (AP) imtihonlarini O‘zbekistonda topshiring. Taklif etilayotgan fanlar, imtihon tafsilotlari va 2027-yil may jadvalini ko‘rib chiqing — so‘ng bir necha bosishda ro‘yxatdan o‘ting.",
+    subtitle: "College Board’ning rasmiy imtihonlari Samarqandda, 2027-yil 3–14-may. 27 ta fan, ro‘yxatdan o‘tish Telegram orqali.",
     ctaRegister: "Telegram orqali ro‘yxatdan o‘tish",
     ctaExplore: "Fanlarni ko‘rish",
-    stats: [
-      { value: "27", label: "AP fani" },
-      { value: "6", label: "yo‘nalish" },
-      { value: "2027", label: "may sessiyasi" },
-    ],
+  },
+  heroBoard: {
+    standardIn: "Standart ro‘yxatdan o‘tish tugashiga", lateIn: "Kechiktirilgan ro‘yxatdan o‘tish tugashiga",
+    closed: "2027-yil may uchun ro‘yxatdan o‘tish yopilgan", deadline: "Muddat:",
+    units: ["kun", "soat", "daqiqa", "soniya"],
+    board: "2027 imtihonlar jadvali", all: "Barcha 27 ta fan", pause: "Jadvalni to‘xtatish", play: "Jadvalni davom ettirish", page: "Jadval sahifasi",
   },
   about: {
     heading: "AP imtihonlari nima?",
